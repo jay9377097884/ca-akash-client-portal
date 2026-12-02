@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CA AKASH AGARWAL – Client Portal Demo</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#5b6678;--pri:#1d4ed8;--pri-tx:#fff;--bd:#e1e6ef;--ok:#15803d;--chip:#eaf0ff;--dg:#dc2626;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1420;--card:#172033;--tx:#e8edf7;--mut:#9aa7bd;--pri:#5b8cff;--pri-tx:#0b1220;--bd:#2a3550;--ok:#4ade80;--chip:#1f2c4a;--dg:#f87171}}
+:root[data-theme="dark"]{--bg:#0e1420;--card:#172033;--tx:#e8edf7;--mut:#9aa7bd;--pri:#5b8cff;--pri-tx:#0b1220;--bd:#2a3550;--ok:#4ade80;--chip:#1f2c4a;--dg:#f87171}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.demo{background:var(--chip);font-size:13px;text-align:center;padding:8px 12px;border-bottom:1px solid var(--bd);line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--pri);color:var(--pri-tx);display:grid;place-items:center;font-weight:800}
+.sub{color:var(--mut);font-size:13px;font-weight:400}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.login{max-width:400px;margin:36px auto}
+h2{margin:16px 0 6px;font-size:21px}h3{margin:0 0 12px;font-size:16px}
+p{color:var(--mut);margin:0 0 14px;font-size:14px;line-height:1.5}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px}
+input:focus,select:focus{outline:2px solid var(--pri);border-color:transparent}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;margin-top:16px;padding:12px;border:0;border-radius:10px;background:var(--pri);color:var(--pri-tx);font-weight:700}
+.link{background:none;border:0;color:var(--pri);padding:0;font-size:13px}
+.err{color:var(--dg);font-size:13px;min-height:18px;margin-top:8px}
+.hint{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.7;border-top:1px dashed var(--bd);padding-top:12px}
+.hint b{color:var(--tx)}
+.hide{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px;margin:16px 0 4px}
+.seg button{padding:9px;border:0;border-radius:9px;background:none;color:var(--mut);font-weight:600;font-size:14px}
+.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#otp{letter-spacing:10px;text-align:center;font-size:22px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pill{font-size:12px;background:var(--chip);border-radius:99px;padding:3px 10px;margin-left:6px}
+.out{background:none;border:1px solid var(--bd);color:var(--tx);padding:8px 14px;border-radius:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.cl{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;cursor:pointer;gap:8px}
+.cl.on{border-color:var(--pri);background:var(--chip)}
+.cl small{display:block;color:var(--mut);font-size:12px}
+.sm{padding:10px;margin-top:10px;border:0;border-radius:10px;background:var(--pri);color:var(--pri-tx);font-weight:700;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:16px;text-align:center;font-size:14px;color:var(--mut)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:480px}
+th{font-size:12px;text-align:left;color:var(--mut);padding:8px;border-bottom:1px solid var(--bd);text-transform:uppercase;letter-spacing:.04em}
+td{padding:11px 8px;border-bottom:1px solid var(--bd);font-size:14px}
+tr:last-child td{border-bottom:0}
+.tag{background:var(--chip);padding:3px 9px;border-radius:99px;font-size:12px}
+.dl{background:var(--pri);color:var(--pri-tx);border:0;border-radius:8px;padding:7px 13px;font-size:13px;font-weight:600}
+.del{background:none;border:1px solid var(--bd);color:var(--dg);border-radius:8px;padding:6px 10px;font-size:13px}
+.empty{padding:22px;text-align:center;color:var(--mut);font-size:14px}
+.note{font-size:12px;color:var(--mut);margin-top:12px;text-align:center}
+.stack>*+*{margin-top:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:7px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px}.tab.on{background:var(--pri);color:var(--pri-tx);border-color:var(--pri)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="demo">Demo only. Data lives in this browser tab and resets on refresh. No real SMS or file storage.</div>
+
+<!-- LOGIN -->
+<div id="loginV" class="wrap">
+ <div class="login card">
+  <div class="brand"><div class="logo">A</div><div>CA AKASH AGARWAL<div class="sub">Chartered Accountant</div></div></div>
+  <div class="seg"><button id="tC" class="on">Client login</button><button id="tS">Staff login</button></div>
+
+  <div id="cBox">
+   <div id="c1">
+    <h2>Client login</h2><p>Enter your registered mobile number.</p>
+    <label for="mob">Mobile number</label>
+    <input id="mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+    <div class="err" id="e1"></div>
+    <button class="btn" id="sendB">Send OTP</button>
+   </div>
+   <div id="c2" class="hide">
+    <h2>Verify OTP</h2><p>Code sent to <b id="shown"></b>. <button class="link" id="chg">Change</button></p>
+    <label for="otp">Enter OTP</label>
+    <input id="otp" type="tel" inputmode="numeric" maxlength="6" placeholder="······">
+    <div class="err" id="e2"></div>
+    <button class="btn" id="verB">Verify & open my documents</button>
+   </div>
+   <div class="hint"><b>OTP is always 123456</b>. Try the demo clients below, or add your own as staff.<br><span id="demoList"></span></div>
+  </div>
+
+  <div id="sBox" class="hide">
+   <h2>Staff login</h2><p>For CA and office staff only.</p>
+   <label for="em">Email</label><input id="em" type="email" value="admin@abc.com">
+   <label for="pw">Password</label><input id="pw" type="password" value="admin123">
+   <div class="err" id="e3"></div>
+   <button class="btn" id="staffB">Log in</button>
+   <div class="hint">Demo login is pre-filled: <b>admin@abc.com</b> / <b>admin123</b></div>
+  </div>
+ </div>
+</div>
+
+<!-- STAFF -->
+<div id="adminV" class="wrap hide">
+ <div class="top">
+  <div class="brand"><div class="logo">A</div><div>CA AKASH AGARWAL<div class="sub">Staff dashboard</div></div></div>
+  <button class="out" id="logoutA">Log out</button>
+ </div>
+ <div class="grid">
+  <div class="stack">
+   <div class="card">
+    <h3>Clients</h3><div id="clist"></div>
+   </div>
+   <div class="card">
+    <h3>Add new client</h3>
+    <label for="nn" style="margin-top:0">Client name</label><input id="nn" placeholder="e.g. Shah Enterprises">
+    <label for="nm">Mobile number 1 (required)</label><input id="nm" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile">
+    <label for="nm2">Mobile number 2 (optional)</label><input id="nm2" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile">
+    <label for="nm3">Mobile number 3 (optional)</label><input id="nm3" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile">
+    <label for="ng">GST number (optional)</label><input id="ng" maxlength="15" placeholder="15-character GSTIN">
+    <label for="np">PAN (optional)</label><input id="np" maxlength="10" placeholder="ABCDE1234F">
+    <div class="err" id="e4"></div>
+    <button class="sm" id="addC">Add client</button>
+   </div>
+  </div>
+  <div class="stack" id="right"></div>
+ </div>
+</div>
+
+<!-- CLIENT -->
+<div id="clientV" class="wrap hide">
+ <div class="top">
+  <div class="brand"><div class="logo">A</div><div>CA AKASH AGARWAL<div class="sub">Client portal</div></div></div>
+  <button class="out" id="logoutC">Log out</button>
+ </div>
+ <div class="card" style="margin-bottom:16px"><h2 style="margin:0 0 4px" id="cn"></h2><div class="sub" id="cm"></div></div>
+ <div class="card"><div class="tabs" id="gt"></div><div class="tw"><table><thead><tr><th>Document</th><th>Category</th><th>Remark</th><th>Period</th><th>Added</th><th></th></tr></thead><tbody id="crow"></tbody></table></div>
+ <div id="cempty" class="empty hide">No documents in this section yet. Your CA will upload them here.</div></div>
+ <div class="note">You can view and download only your own documents.</div>
+</div>
+<div id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var nid=3,did=10;
+var clients=[
+ {id:1,name:"Patel Traders",mobile:"9876543210",m2:"9988776655",m3:"",gst:"24AAAAA0000A1Z5",pan:"AAAAA0000A"},
+ {id:2,name:"Meera Shah",mobile:"9123456780",m2:"",m3:"",gst:"",pan:"BBBBB1111B"}];
+var docs=[
+ {id:1,cid:1,name:"GSTR-3B Nov 2026.pdf",cat:"GSTR-3B",grp:"GST",rem:"Filed on time",per:"Nov 2026",date:"28 Nov 2026"},
+ {id:2,cid:1,name:"ITR Acknowledgement AY 2026-27.pdf",cat:"ITR Acknowledgment",grp:"Income Tax",rem:"",per:"FY 2025-26",date:"29 Jul 2026"},
+ {id:3,cid:2,name:"ITR Computation.pdf",cat:"ITR Computation",grp:"Income Tax",rem:"Refund expected",per:"FY 2025-26",date:"12 Jul 2026"},
+ {id:4,cid:1,name:"Invoice – CA fees Nov 2026.pdf",cat:"Billing Invoice",grp:"Billing",rem:"Due by 15 Dec",per:"Nov 2026",date:"30 Nov 2026"}];
+var sel=1,mobile="",gtab="All";
+var GROUPS={"Income Tax":["ITR Acknowledgment","ITR Computation","Income Tax Audit report","3CD","3CD Acknowledgment","Balance Sheet","Profit and Loss"],"TDS":["TDS Return","TDS Certificate"],"GST":["GSTR-3B","GSTR-1","GST Certificate","MSME Certificate"],"Billing":["Billing Invoice"]};
+function grpOf(c){for(var g in GROUPS)if(GROUPS[g].indexOf(c)>-1)return g;return"Other"}
+
+function toast(m){var t=$("toast");t.textContent=m;t.className="show";clearTimeout(t._x);t._x=setTimeout(function(){t.className=""},2600)}
+function view(v){["loginV","adminV","clientV"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});window.scrollTo(0,0)}
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function today(){var d=new Date();return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})}
+function byMobile(m){return clients.filter(function(c){return c.mobile===m||c.m2===m||c.m3===m})[0]}
+function chkM(ms,self){var seen=[];for(var i=0;i<3;i++){var m=ms[i];if(i===0&&!/^[6-9]\d{9}$/.test(m))return "Mobile 1 is required (10 digits).";if(i>0&&m&&!/^[6-9]\d{9}$/.test(m))return "Mobile "+(i+1)+" must be 10 digits or left empty.";if(m){if(seen.indexOf(m)>-1)return "The same number is entered twice.";seen.push(m);var o=byMobile(m);if(o&&o.id!==self)return m+" is already registered to "+o.name+"."}}return ""}
+
+/* login */
+function demoList(){$("demoList").textContent="Sample logins: 9876543210 or 9123456780"}
+function tabs(c){$("tC").classList.toggle("on",c);$("tS").classList.toggle("on",!c);$("cBox").classList.toggle("hide",!c);$("sBox").classList.toggle("hide",c)}
+$("tC").onclick=function(){tabs(true)};$("tS").onclick=function(){tabs(false)};
+function sendOtp(){var v=$("mob").value.replace(/\D/g,"");
+ if(!/^[6-9]\d{9}$/.test(v)){$("e1").textContent="Enter a valid 10-digit mobile number.";return}
+ if(!byMobile(v)){$("e1").textContent="This number is not registered. Please contact the office.";return}
+ $("e1").textContent="";mobile=v;$("shown").textContent="+91 "+v.slice(0,2)+"XXXXXX"+v.slice(8);
+ $("otp").value="";$("e2").textContent="";$("c1").classList.add("hide");$("c2").classList.remove("hide");$("otp").focus();toast("Demo: OTP sent (123456)")}
+function verify(){if($("otp").value!=="123456"){$("e2").textContent="Incorrect OTP. Try again.";return}
+ gtab="All";renderClient();view("clientV")}
+$("sendB").onclick=sendOtp;$("verB").onclick=verify;
+$("chg").onclick=function(){$("c2").classList.add("hide");$("c1").classList.remove("hide")};
+$("mob").onkeydown=function(e){if(e.key==="Enter")sendOtp()};
+$("otp").onkeydown=function(e){if(e.key==="Enter")verify()};
+$("staffB").onclick=function(){
+ if($("em").value.trim().toLowerCase()==="admin@abc.com"&&$("pw").value==="admin123"){$("e3").textContent="";renderAdmin();view("adminV")}
+ else $("e3").textContent="Wrong email or password."};
+function out(){mobile="";$("mob").value="";$("c2").classList.add("hide");$("c1").classList.remove("hide");demoList();view("loginV")}
+$("logoutA").onclick=out;$("logoutC").onclick=out;
+
+/* client view: only documents whose cid matches the verified mobile's client */
+function renderClient(){var c=byMobile(mobile);$("cn").textContent="Welcome, "+c.name;$("cm").textContent="Mobile +91 "+mobile+(c.gst?" · GSTIN "+c.gst:"")+(c.pan?" · PAN "+c.pan:"");
+ var all=docs.filter(function(d){return d.cid===c.id});var gs=["All"].concat(Object.keys(GROUPS));
+ var gt=$("gt");gt.innerHTML="";gs.forEach(function(g){var cn=g==="All"?all.length:all.filter(function(d){return d.grp===g}).length;var b=el("button",g+" ("+cn+")","tab"+(g===gtab?" on":""));b.onclick=function(){gtab=g;renderClient()};gt.appendChild(b)});
+ var mine=all.filter(function(d){return gtab==="All"||d.grp===gtab});var tb=$("crow");tb.innerHTML="";
+ $("cempty").classList.toggle("hide",mine.length>0);
+ mine.forEach(function(d){var tr=document.createElement("tr");
+  tr.appendChild(el("td",d.name));var t=el("td");t.appendChild(el("span",d.grp+" · "+d.cat,"tag"));tr.appendChild(t);tr.appendChild(el("td",d.rem||"—"));
+  tr.appendChild(el("td",d.per));tr.appendChild(el("td",d.date));
+  var a=el("td");a.style.textAlign="right";var b=el("button","Download","dl");b.onclick=function(){toast("Demo: downloading “"+d.name+"”")};a.appendChild(b);tr.appendChild(a);tb.appendChild(tr)})}
+
+/* staff view */
+function renderAdmin(){var L=$("clist");L.innerHTML="";
+ clients.forEach(function(c){var n=docs.filter(function(d){return d.cid===c.id}).length;
+  var r=el("div",null,"cl"+(c.id===sel?" on":""));var l=el("div",c.name);l.appendChild(el("small","+91 "+c.mobile+(c.gst?" · "+c.gst:"")));
+  r.appendChild(l);r.appendChild(el("span",n+" docs","pill"));r.onclick=function(){sel=c.id;renderAdmin()};L.appendChild(r)});
+ var R=$("right");R.innerHTML="";var c=clients.filter(function(x){return x.id===sel})[0];if(!c&&clients.length){sel=clients[0].id;return renderAdmin()}if(!c){R.appendChild(el("div","No clients yet. Add one on the left.","card empty"));return}
+ var dc=el("div",null,"card");dc.appendChild(el("h3","Client details"));
+ dc.innerHTML+="<div class='two'><div><label for='en' style='margin-top:0'>Name</label><input id='en'></div><div><label for='em2' style='margin-top:0'>Mobile 1 (main)</label><input id='em2' type='tel' inputmode='numeric' maxlength='10'></div></div><div class='two'><div><label for='em3'>Mobile 2 (optional)</label><input id='em3' type='tel' inputmode='numeric' maxlength='10'></div><div><label for='em4'>Mobile 3 (optional)</label><input id='em4' type='tel' inputmode='numeric' maxlength='10'></div></div><label for='eg'>GST number</label><input id='eg' maxlength='15'><label for='ep'>PAN</label><input id='ep' maxlength='10'><div class='err' id='e6'></div><div class='two'><button class='sm' id='saveC'>Save changes</button><button class='sm' id='delC' style='background:var(--dg);color:#fff'>Remove client</button></div>";
+ R.appendChild(dc);
+ $("en").value=c.name;$("em2").value=c.mobile;$("ep").value=c.pan||"";$("em3").value=c.m2||"";$("em4").value=c.m3||"";$("eg").value=c.gst||"";
+ $("saveC").onclick=function(){var n=$("en").value.trim(),m=$("em2").value.replace(/\D/g,""),m2=$("em3").value.replace(/\D/g,""),m3=$("em4").value.replace(/\D/g,""),g=$("eg").value.trim().toUpperCase(),p=$("ep").value.trim().toUpperCase();
+  var er=chkM([m,m2,m3],c.id);if(er){$("e6").textContent=er;return}
+  if(!n){$("e6").textContent="Name cannot be empty.";return}
+  if(!/^[6-9]\d{9}$/.test(m)){$("e6").textContent="Enter a valid 10-digit mobile number.";return}
+  var o=byMobile(m);if(o&&o.id!==c.id){$("e6").textContent="This mobile belongs to another client.";return}
+  c.name=n;c.mobile=m;c.m2=m2;c.m3=m3;c.gst=g;c.pan=p;toast("Client details updated.");renderAdmin()};
+ $("delC").onclick=function(){var b=$("delC");
+  if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Tap again to confirm removal";return}
+  docs=docs.filter(function(d){return d.cid!==c.id});clients=clients.filter(function(x){return x.id!==c.id});toast("Client and their documents removed.");renderAdmin()};
+ var up=el("div",null,"card");up.appendChild(el("h3","Upload document for "+c.name));
+ up.innerHTML+="<div class='drop'><input type='file' id='fi' multiple><div style='margin-top:6px;font-size:12px'>You can select multiple files at once</div></div><div class='two'><div><label for='fc'>Category</label><select id='fc'></select></div><div><label for='fp'>Period / year</label><input id='fp' placeholder='e.g. Nov 2026 or FY 2025-26'></div></div><label for='fr'>Remark</label><input id='fr' placeholder='Optional note for the client'><div class='err' id='e5'></div><button class='sm' id='upB'>Upload for this client only</button>";
+ R.appendChild(up);
+ for(var g in GROUPS){var og=document.createElement("optgroup");og.label=g;GROUPS[g].forEach(function(k){var o=el("option",k);o.value=k;og.appendChild(o)});$("fc").appendChild(og)}
+ $("upB").onclick=function(){var fs=$("fi").files,f=fs[0];
+  if(!f){$("e5").textContent="Please choose a file first.";return}
+  for(var i=0;i<fs.length;i++)docs.push({id:did++,cid:c.id,name:fs[i].name,cat:$("fc").value,grp:grpOf($("fc").value),rem:$("fr").value.trim(),per:$("fp").value.trim()||"—",date:today()});
+  toast(fs.length+" file(s) uploaded. Only "+c.name+" can see them.");renderAdmin()};
+ var lc=el("div",null,"card");lc.appendChild(el("h3","Documents of "+c.name));
+ var mine=docs.filter(function(d){return d.cid===c.id});
+ if(!mine.length)lc.appendChild(el("div","No documents uploaded yet.","empty"));
+ else{var w=el("div",null,"tw"),t=document.createElement("table");t.innerHTML="<thead><tr><th>Document</th><th>Category</th><th>Remark</th><th>Period</th><th>Added</th><th></th></tr></thead>";
+  var tb=document.createElement("tbody");
+  mine.forEach(function(d){var tr=document.createElement("tr");tr.appendChild(el("td",d.name));var x=el("td");x.appendChild(el("span",d.grp+" · "+d.cat,"tag"));tr.appendChild(x);tr.appendChild(el("td",d.rem||"—"));
+   tr.appendChild(el("td",d.per));tr.appendChild(el("td",d.date));var a=el("td");a.style.textAlign="right";
+   var b=el("button","Delete","del");b.onclick=function(){docs=docs.filter(function(z){return z.id!==d.id});renderAdmin()};a.appendChild(b);tr.appendChild(a);tb.appendChild(tr)});
+  t.appendChild(tb);w.appendChild(t);lc.appendChild(w)}
+ R.appendChild(lc)}
+$("addC").onclick=function(){var n=$("nn").value.trim(),m=$("nm").value.replace(/\D/g,""),m2=$("nm2").value.replace(/\D/g,""),m3=$("nm3").value.replace(/\D/g,""),g=$("ng").value.trim().toUpperCase(),p=$("np").value.trim().toUpperCase();
+ if(n){var er=chkM([m,m2,m3],0);if(er){$("e4").textContent=er;return}}
+ if(!n){$("e4").textContent="Enter the client name.";return}
+ if(!/^[6-9]\d{9}$/.test(m)){$("e4").textContent="Enter a valid 10-digit mobile number.";return}
+ if(byMobile(m)){$("e4").textContent="This mobile is already registered.";return}
+ clients.push({id:nid,name:n,mobile:m,m2:m2,m3:m3,gst:g,pan:p});sel=nid++;$("nn").value="";$("nm").value="";$("np").value="";$("nm2").value="";$("nm3").value="";$("ng").value="";$("e4").textContent="";
+ toast("Client added. They can now log in with "+m);renderAdmin()};
+demoList();
+</script>
+</body>
+</html>
